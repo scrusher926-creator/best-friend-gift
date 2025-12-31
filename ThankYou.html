@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Best Friend 💙</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to top, #2c5364, #203a43, #0f2027);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Phone Frame */
+#phone {
+    width: 360px;
+    height: 640px;
+    background: linear-gradient(to top, #cfe9f3, #e6f7ff);
+    border-radius: 35px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Gift Screen */
+#gift {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#gift img {
+    width: 150px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+#gift h2 {
+    color: #1f4e5f;
+}
+
+/* Popup Content */
+#popup {
+    display: none;
+    height: 100%;
+    padding: 20px;
+    text-align: center;
+    color: #1f4e5f;
+}
+
+#popup img {
+    width: 100%;
+    border-radius: 18px;
+    margin-top: 10px;
+}
+
+/* Buttons */
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    background: #2b7a78;
+    color: white;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    color: rgba(255,255,255,0.8);
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-700px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="song1.mp3" type="audio/mpeg">
+</audio>
+
+<div id="phone">
+
+    <div id="gift" onclick="openGift()">
+        <img src="https://cdn-icons-png.flaticon.com/512/3468/3468377.png">
+        <h2>Tap to Open 💙</h2>
+    </div>
+
+    <div id="popup">
+        <h2 id="heading">For My Best Friend 💙</h2>
+        <p id="message"></p>
+        <img id="photo" src="pic1.jpg">
+        <button onclick="nextSlide()">Next 💫</button>
+    </div>
+
+</div>
+
+<script>
+let slides = [
+    {
+        img: "125.jpg",
+        text: "You are my calm in chaos, my mountain of strength and peace 💙"
+    },
+    {
+        img: "122.jpg",
+        text: "Every memory with you feels like fresh air on a mountain morning 🌄"
+    },
+    {
+        img: "125.jpg",
+        text: "No matter how high or low life goes, I’ll always stand beside you 💫"
+    },
+    {
+        img: "1234.jpg",
+        text: "Some friendships are just timeless. No matter how much time passes or how much we change, this bond stays exactly the same. So glad I have you by my side for this wild ride called life. ✨"
+    }
+];
+
+let index = 0;
+let charIndex = 0;
+
+function openGift() {
+    document.getElementById("gift").style.display = "none";
+    document.getElementById("popup").style.display = "block";
+    document.getElementById("bgMusic").play();
+    showSlide();
+    startHearts();
+}
+
+function showSlide() {
+    const msg = document.getElementById("message");
+    msg.innerHTML = "";
+    charIndex = 0;
+
+    document.getElementById("photo").src = slides[index].img;
+    document.getElementById("heading").style.display = index === 0 ? "block" : "none";
+
+    typeText(slides[index].text);
+}
+
+function typeText(text) {
+    if (charIndex < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(charIndex);
+        charIndex++;
+        setTimeout(() => typeText(text), 45);
+    }
+}
+
+function nextSlide() {
+    index = (index + 1) % slides.length;
+    showSlide();
+}
+
+/* Floating hearts */
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "🤍";
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }, 500);
+}
+</script>
+
+</body>
+</html>
